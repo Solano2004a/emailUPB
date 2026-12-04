@@ -73,11 +73,14 @@ function LoginView({
   setPassword,
 }) {
   const [showPassword, setShowPassword] = useState(false);
+  const [input, setInput] = useState("");
 
   const handleSubmit = (e) => {
     e.preventDefault();
     // Lógica de autenticación aquí
-    console.log({ code, password });
+    // console.log({ code, password });
+    if (input === "admin") setCode(input);
+    if (input === "student") setCode(input);
   };
 
   return (
@@ -92,8 +95,8 @@ function LoginView({
           type="text"
           className="field"
           placeholder="Código de acceso"
-          value={code}
-          onChange={(e) => setCode(e.target.value)}
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
         />
 
         <div className="password-row">

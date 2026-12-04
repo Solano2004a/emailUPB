@@ -89,8 +89,8 @@ function App() {
         <Route
           path="/login"
           element={
-            // renderLogin()
-            <AdminPanel />
+            renderLogin()
+            // <AdminPanel />
             // <StudentPanel />
           }
         />

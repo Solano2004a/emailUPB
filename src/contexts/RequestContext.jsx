@@ -26,7 +26,7 @@ function RequestProvider({ children }) {
 
         const studentsRes = await fetch(`${BASE_URL}/students`);
         const studentsData = await studentsRes.json();
-        console.log(studentsData);
+        // console.log(studentsData);
         setRequests(sentData.reverse());
         setReceived(receivedData);
         setStudents(studentsData);
