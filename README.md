@@ -25,3 +25,12 @@ npm run dev
 ```
 
 Luego abre la URL que muestra Vite, normalmente `http://localhost:5173`.
+
+variables del enorno:
+PORT=3000
+
+DB_HOST=
+DB_PORT=
+DB_USER=
+DB_PASSWORD=
+DB_NAME=
