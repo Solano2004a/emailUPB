@@ -60,7 +60,7 @@ async function createRequest(req, res) {
   }
   const [result] = await pool.execute(
     `INSERT INTO solicitudes (titulo, descripcion, fecha_inicio, fecha_fin, codigo_usuario, id_modulo)
-       VALUES (?, ?, ?, ?)`,
+       VALUES (?, ?, ?, ?, ?, ?)`,
     [titulo, descripcion, fecha_inicio, fecha_fin, codigo_usuario, id_modulo],
   );
 
@@ -96,10 +96,10 @@ async function getRequestById(req, res) {
 
 //POST /api/modules-details
 async function createModuleDetails(req, res) {
-  const { codigo, modulo_id } = req.body;
+  const { codigo_usuario, modulo_id } = req.body;
 
-  if (!isPositiveInt(codigo)) {
-    throw new HttpError(400, "'codigo' must be a positive integer");
+  if (!isPositiveInt(codigo_usuario)) {
+    throw new HttpError(400, "'codigo_usuario' must be a positive integer");
   }
   if (!isPositiveInt(modulo_id)) {
     throw new HttpError(400, "'modulo_id' must be a positive integer");
@@ -107,10 +107,10 @@ async function createModuleDetails(req, res) {
 
   const [usuario] = await pool.execute(
     "SELECT codigo, nombre FROM usuarios WHERE codigo = ?",
-    [codigo],
+    [codigo_usuario],
   );
   if (usuario.length === 0) {
-    throw new HttpError(404, `Usuario ${codigo} not found`);
+    throw new HttpError(404, `Usuario ${codigo_usuario} not found`);
   }
 
   const [modulo] = await pool.execute(
@@ -125,7 +125,7 @@ async function createModuleDetails(req, res) {
   // the error handler below turns that into a 409.
   const [result] = await pool.execute(
     "INSERT INTO detalle_modulo (codigo_usuario, id_modulo) VALUES (?, ?)",
-    [codigo, modulo_id],
+    [codigo_usuario, modulo_id],
   );
 
   res.status(201).json({
@@ -149,15 +149,15 @@ async function updateRequest(req, res) {
     throw new HttpError(402, "Please provide 'respuesta' and 'estado' fields");
   }
 
-  if (estado !== "aprobada" || estado !== "rechazada") {
+  if (estado !== "aprobada" && estado !== "rechazada") {
     throw new HttpError(
       403,
       "'estado' must contain only 'aprobada' or 'rechazada' values in string format",
     );
   }
-
-  const sql = `UPDATE solicitudes SET respuesta=?, estado=? WHERE id=?`;
-  const [result] = await pool.execute(sql, [respuesta, estado, id]);
+  const date = new Date();
+  const sql = `UPDATE solicitudes SET respuesta=?, estado=?, fecha_respuesta=? WHERE id=?`;
+  const [result] = await pool.execute(sql, [respuesta, estado, date, id]);
   if (result.affectedRows == 0) {
     throw new HttpError(404, "request not found");
   }
@@ -168,11 +168,30 @@ async function updateRequest(req, res) {
 }
 
 //DELETE /api/requests/:id
-async function deleteRequest(req, res) {}
+async function deleteRequest(req, res) {
+  const { id } = req.params;
+
+  if (!isPositiveInt(id)) {
+    throw new HttpError(400, "'id' must be a positive integer");
+  }
+
+  const sql = `DELETE FROM solicitudes WHERE id = ?`;
+
+  const [result] = await pool.execute(sql, [id]);
+
+  if (result.affectedRows === 0) {
+    throw new HttpError(404, `Request ${id} not found`);
+  }
+
+  res.status(200).json({
+    message: `Request ${id} deleted successfully`,
+  });
+}
 module.exports = {
   createRequest,
   getRequests,
   getRequestById,
   createModuleDetails,
   updateRequest,
+  deleteRequest,
 };
