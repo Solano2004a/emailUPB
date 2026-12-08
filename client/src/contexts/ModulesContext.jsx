@@ -20,7 +20,7 @@ function ModulesProvider({ children }) {
         const dataMod = await resMod.json();
         setModules(dataMod);
 
-        const resProg = await fetch(`${BASE_URL}/modules`);
+        const resProg = await fetch(`${BASE_URL}/programs`);
         const dataProg = await resProg.json();
         setModules(dataProg);
       } catch {
@@ -81,15 +81,32 @@ function ModulesProvider({ children }) {
       // return data;
       setModuleStudents((old) => [data, ...old]);
     } catch {
-      alert("sHubo un error al intentar obtener los detalles de la solicitud");
+      alert("Error al intentar agregar estudiante al modulo");
     }
   }, []);
+
+  const getModulesAndProgramsByStudent = useCallback(
+    async function getModulesAndProgramsByStudent(student_code) {
+      try {
+        const res = await fetch(`${BASE_URL}/modules-details/${student_code}`);
+        const data = await res.json();
+        // console.log(data);
+        return data;
+        // setModuleStudents((old) => [data, ...old]);
+      } catch {
+        alert("Error al intentar obtener modulos y programas");
+      }
+    },
+    [],
+  );
+
   const getStudentsFromModule = useCallback(
     async function getStudentsFromModule(module_id) {
       const res = await fetch(`/modules/${module_id}/students`);
       const data = res.json();
       return data;
     },
+    [],
   );
   // async function deleteRequest(id) {
   //   try {
@@ -110,6 +127,7 @@ function ModulesProvider({ children }) {
         createProgram,
         addStudentToModule,
         getStudentsFromModule,
+        getModulesAndProgramsByStudent,
       }}
     >
       {children}

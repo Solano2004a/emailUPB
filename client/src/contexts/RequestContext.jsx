@@ -20,7 +20,7 @@ function RequestProvider({ children }) {
         const data = await res.json();
         // console.log(studentsData);
         setRequests(data.reverse());
-        console.log(data);
+        // console.log(data);
       } catch {
         alert("Hubo un error al intentar obtener las solicitudes");
       }
