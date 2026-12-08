@@ -1,9 +1,10 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Upload } from "lucide-react";
 import { useRequests } from "../contexts/RequestContext";
 // import "../styles.css";
 import styles from "./StudentPanel.module.css";
-function RequestModal({ open, onClose }) {
+import { useModules } from "../contexts/ModulesContext";
+function RequestModal({ open, onClose, studentCode }) {
   const [type, setType] = useState("otro");
   const now = new Date();
   const date = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
@@ -11,32 +12,55 @@ function RequestModal({ open, onClose }) {
   const [requestEnd, setRequestEnd] = useState(date);
   const [program, setProgram] = useState("");
   const [module, setModule] = useState("");
-  const [subject, setSubject] = useState("");
   const [description, setDescription] = useState("");
+  const [modulesAndPrograms, setModulesAndPrograms] = useState([]);
 
   const { createRequest } = useRequests();
+  const { getModulesAndProgramsByStudent } = useModules();
 
-  if (!open) return null;
+  useEffect(() => {
+    async function fetchStudentModules() {
+      const data = await getModulesAndProgramsByStudent(studentCode);
 
+      setModulesAndPrograms(data ?? []);
+    }
+
+    fetchStudentModules();
+  }, [studentCode, getModulesAndProgramsByStudent]);
+
+  const programs = [
+    ...new Map(
+      modulesAndPrograms.map((item) => [
+        item.id_programa,
+        {
+          id: item.id_programa,
+          nombre: item.nombre_programa,
+        },
+      ]),
+    ).values(),
+  ];
+  const filteredModules = modulesAndPrograms.filter(
+    (item) => String(item.id_programa) === String(program),
+  );
   function handleSubmit(e) {
     e.preventDefault();
     const newRequest = {
       id: 1,
-      subject,
-      description,
-      program,
-      module,
-      date,
-      requestStart,
-      requestEnd,
-      status: "no respondido",
-      DateReply: null,
+      titulo: type,
+      descripcion: description,
+      fecha_inicio: requestStart,
+      fecha_fin: requestEnd,
+      codigo_usuario: studentCode,
+      id_modulo: module,
     };
     // console.log(newRequest);
     createRequest(newRequest);
     onClose();
   }
+  if (!open) return null;
 
+  // console.log(module);
+  console.log(requestStart);
   // console.log(`program: ${program} *********** description: ${description}`);
   return (
     <div className={styles["modal-backdrop"]}>
@@ -52,14 +76,34 @@ function RequestModal({ open, onClose }) {
             </label>
             <label>
               Programa académico
-              <select onChange={(e) => setProgram(e.target.value)}>
+              <select
+                value={program}
+                onChange={(e) => {
+                  setProgram(e.target.value);
+                  setModule("");
+                }}
+              >
                 <option>Seleccione un programa</option>
+                {programs.map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.nombre}
+                  </option>
+                ))}
               </select>
             </label>
             <label>
               Materia
-              <select onChange={(e) => setModule(e.target.value)}>
+              <select
+                value={module}
+                onChange={(e) => setModule(e.target.value)}
+                disabled={!program}
+              >
                 <option>Seleccione una materia</option>
+                {filteredModules.map((item) => (
+                  <option key={item.id_modulo} value={item.id_modulo}>
+                    {item.nombre_modulo}
+                  </option>
+                ))}
               </select>
             </label>
             <label>
@@ -81,7 +125,7 @@ function RequestModal({ open, onClose }) {
             )}
           </div>
           <div className={styles["form-right"]}>
-            {type !== "baja" && (
+            {/* {type !== "baja" && (
               <label>
                 Asunto
                 <input
@@ -93,9 +137,9 @@ function RequestModal({ open, onClose }) {
                   onChange={(e) => setSubject(e.target.value)}
                 />
               </label>
-            )}
+            )} */}
             <label>
-              Descripción
+              Asunto
               <textarea
                 placeholder="escribe algún comentario complementario"
                 onChange={(e) => setDescription(e.target.value)}

@@ -80,7 +80,14 @@ function LoginView({
     // Lógica de autenticación aquí
     // console.log({ code, password });
     if (input === "admin") setCode(input);
-    if (input === "student") setCode(input);
+    if (
+      input === "student" ||
+      input === "22222" ||
+      input === "33333" ||
+      input === "44444" ||
+      input === "55555"
+    )
+      setCode(input);
   };
 
   return (

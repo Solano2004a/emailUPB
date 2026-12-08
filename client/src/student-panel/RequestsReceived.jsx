@@ -4,7 +4,7 @@ import { useRequests } from "../contexts/RequestContext";
 import styles from "./StudentPanel.module.css";
 
 function Received({ setReceived, onOpen }) {
-  const { received, deleteReceived } = useRequests();
+  const { requests } = useRequests();
   const [selected, setSelected] = useState([]);
   const [filter, setFilter] = useState("Todas");
   const [notice, setNotice] = useState("");
@@ -15,24 +15,24 @@ function Received({ setReceived, onOpen }) {
   //   () => received.filter((r) => r.section === activeSection),
   //   [received, activeSection],
   // );
-  const visibleRequests = useMemo(() => {
-    const list = received.filter(
-      (r) => {
-        switch (filter) {
-          case "Todas":
-            return true;
-          case "Leídas":
-            return r.read;
-          case "No Leídas":
-            return !r.read;
-          default:
-            return true;
-        }
-      },
-      // (r) => filter === "Todas" || (filter === "Leídas" ? r.read : !r.read),
-    );
-    return list;
-  }, [received, filter]);
+  // const visibleRequests = useMemo(() => {
+  //   const list = received.filter(
+  //     (r) => {
+  //       switch (filter) {
+  //         case "Todas":
+  //           return true;
+  //         case "Leídas":
+  //           return r.read;
+  //         case "No Leídas":
+  //           return !r.read;
+  //         default:
+  //           return true;
+  //       }
+  //     },
+  //     // (r) => filter === "Todas" || (filter === "Leídas" ? r.read : !r.read),
+  //   );
+  //   return list;
+  // }, [received, filter]);
   const toggleOne = (id) => {
     setSelected((old) =>
       old.includes(id) ? old.filter((i) => i != id) : [...old, id],
@@ -41,7 +41,7 @@ function Received({ setReceived, onOpen }) {
   };
 
   const allSelected =
-    visibleRequests.length > 0 &&
+    requests.length > 0 &&
     visibleRequests.every((r) => selected.includes(r.id));
 
   // const toggleAll = () => {

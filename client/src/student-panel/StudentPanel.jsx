@@ -24,7 +24,7 @@ function Logo() {
   );
 }
 
-function Sidebar({ onRequest, onReceived, onRequests, onPassword, onLogout }) {
+function Sidebar({ onRequest, onRequests, onPassword, onLogout }) {
   return (
     <aside className={styles["sidebar"]}>
       <div className={styles["top"]}>
@@ -35,10 +35,6 @@ function Sidebar({ onRequest, onReceived, onRequests, onPassword, onLogout }) {
         </button>
       </div>
       <nav>
-        <button className={styles["nav-item"]} onClick={onReceived}>
-          <Mail size={16} />
-          <span>Recibidos</span>
-        </button>
         <button className={styles["nav-item"]} onClick={onRequests}>
           <Send size={16} />
           <span>
@@ -67,11 +63,11 @@ function Sidebar({ onRequest, onReceived, onRequests, onPassword, onLogout }) {
 }
 //UseCOntext step 1: Create a context
 // const PostContext = createContext();
-function StudentPanel({ setCode }) {
+function StudentPanel({ setCode, studentCode }) {
   const [modal, setModal] = useState(false);
   // const [requests, setRequests] = useState(initialRequests);
   const [previousSection, setPreviousSection] = useState("");
-  const [section, setSection] = useState("received");
+  const [section, setSection] = useState("requestsSent");
   // const [received, setReceived] = useState(initialReceived);
 
   const [selectedRequestId, setSelectedRequestId] = useState(null);
@@ -88,7 +84,6 @@ function StudentPanel({ setCode }) {
     <div className="app">
       <Sidebar
         onRequest={() => setModal(true)}
-        onReceived={() => setSection("received")}
         onRequests={() => setSection("requestsSent")}
         onPassword={() => setSection("password")}
         onLogout={() => {
@@ -111,15 +106,6 @@ function StudentPanel({ setCode }) {
             </div>
           </div>
         </header>
-        {section === "received" && (
-          <Received
-            onOpen={(id) => {
-              setSelectedRequestId(id);
-              setSection("detail");
-              setPreviousSection("received");
-            }}
-          />
-        )}
         {section === "requestsSent" && (
           <RequestsSent
             onOpen={(id) => {
@@ -141,7 +127,11 @@ function StudentPanel({ setCode }) {
         {section === "password" && <PasswordChange />}
       </main>
 
-      <RequestModal open={modal} onClose={() => setModal(false)} />
+      <RequestModal
+        open={modal}
+        onClose={() => setModal(false)}
+        studentCode={studentCode}
+      />
     </div>
     // </PostContext.Provider>
   );

@@ -5,9 +5,9 @@ import styles from "./StudentPanel.module.css";
 import { useRequests } from "../contexts/RequestContext";
 
 function RequestsSent({ onOpen }) {
-  const { requests, getRequestById } = useRequests();
+  const { requests } = useRequests();
   function formatRequestDate(dateString) {
-    const [year, month, day] = dateString.split("-").map(Number);
+    const [year, month, day] = dateString.slice(0, 10).split("-").map(Number);
 
     const date = new Date(year, month - 1, day);
     const currentYear = new Date().getFullYear();
@@ -22,6 +22,7 @@ function RequestsSent({ onOpen }) {
     }
 
     return dateString
+      .slice(0, 10)
       .split("-")
       .reverse()
       .map((v, i) => (i == 2 ? v.slice(-2) : v))
@@ -38,10 +39,10 @@ function RequestsSent({ onOpen }) {
               className={styles["request-row"]}
               onClick={() => onOpen(r.id)}
             >
-              <th className={styles["request-subject"]}> {r.subject}</th>
-              <td className={styles["request-description"]}>{r.description}</td>
+              <th className={styles["request-subject"]}> {r.titulo}</th>
+              <td className={styles["request-description"]}>{r.descripcion}</td>
               <td className={styles["request-date"]}>
-                {formatRequestDate(r.date)}
+                {formatRequestDate(r.fecha_creacion)}
               </td>
             </tr>
           ))}
