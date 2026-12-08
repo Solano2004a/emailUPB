@@ -15,6 +15,10 @@ export default function RequestDetail({ selectedRequestId, onBack }) {
     fetchRequest();
   }, [selectedRequestId, getRequestById]);
   // const request = getRequestById(selectedRequestId);
+  function formatDate(date) {
+    if (!date) return "";
+    return date.slice(0, 10);
+  }
   return (
     <section className="detail-page">
       <div className="detail-title">
@@ -23,25 +27,26 @@ export default function RequestDetail({ selectedRequestId, onBack }) {
         </button>
         <div>
           <h2>Solicitud de licencia</h2>
-          <p>{`${request.program} - ${request.module}`}</p>
+          <p>{`${request.titulo} - ${request.modulo}`}</p>
           {/* <p>Nombre de programa - Nombre del modulo</p> */}
         </div>
       </div>
       <div className="detail-info">
-        <strong>correoeestudiante@upb.edu</strong>
-        <strong>código estudiantil: 55555</strong>
+        {/* <strong>correoeestudiante@upb.edu</strong> */}
+        <strong>código estudiantil: {request.codigo_usuario}</strong>
       </div>
       <div className="detail-section">
-        <span>{`Motivo de la licencia: ${request.subject}`}</span>
+        {/* <span>{`Motivo de la licencia: ${request.subject}`}</span> */}
         <div className="description-box">
-          <span>{request.description}</span>
+          <span>{request.descripcion}</span>
         </div>
       </div>
       <div className="detail-section">
         <span>Periodo de la licencia</span>
         <strong>
-          {`Inicio: ${request.requestStart}`}&nbsp;&nbsp; - &nbsp;&nbsp;
-          {`fin: ${request.requestEnd}`}
+          {`Inicio: ${formatDate(request.fecha_inicio)}`}&nbsp;&nbsp; -
+          &nbsp;&nbsp;
+          {`fin: ${formatDate(request.fecha_fin)}`}
         </strong>
       </div>
       <div className="detail-section">

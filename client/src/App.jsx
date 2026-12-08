@@ -14,6 +14,7 @@ import {
 } from "react-router-dom";
 import { RequestProvider } from "./contexts/RequestContext";
 import AdminPanel from "./admin-panel/AdminPanel";
+import { ModulesProvider } from "./contexts/ModulesContext";
 
 function Calendar({ value, onChange }) {
   return (
@@ -66,7 +67,13 @@ function App() {
 
   const navigate = useNavigate();
   function renderLogin() {
-    if (code === "student") {
+    if (
+      code === "student" ||
+      code === "22222" ||
+      code === "33333" ||
+      code === "44444" ||
+      code === "55555"
+    ) {
       return <Navigate to="/student-panel" />;
     } else if (code === "admin") {
       return <Navigate to="/admin-panel" />;
@@ -84,46 +91,54 @@ function App() {
   }
 
   return (
-    <RequestProvider>
-      <Routes>
-        <Route
-          path="/login"
-          element={
-            renderLogin()
-            // <AdminPanel />
-            // <StudentPanel />
-          }
-        />
+    <ModulesProvider>
+      <RequestProvider>
+        <Routes>
+          <Route
+            path="/login"
+            element={
+              renderLogin()
+              // <AdminPanel />
+              // <StudentPanel />
+            }
+          />
 
-        <Route
-          path="/recover"
-          element={
-            <RecoverView onBack={() => navigate("/login", { replace: true })} />
-          }
-        />
-        <Route
-          path="/student-panel"
-          element={
-            code === "student" ? (
-              <StudentPanel setCode={setCode} />
-            ) : (
-              <Navigate to="/login" replace />
-            )
-          }
-        />
-        <Route
-          path="/admin-panel"
-          element={
-            code === "admin" ? (
-              <AdminPanel setCode={setCode} />
-            ) : (
-              <Navigate to="/login" replace />
-            )
-          }
-        />
-        <Route path="*" element={<Navigate to="/login" />} />
-      </Routes>
-    </RequestProvider>
+          <Route
+            path="/recover"
+            element={
+              <RecoverView
+                onBack={() => navigate("/login", { replace: true })}
+              />
+            }
+          />
+          <Route
+            path="/student-panel"
+            element={
+              code === "student" ||
+              code === "22222" ||
+              code === "33333" ||
+              code === "44444" ||
+              code === "55555" ? (
+                <StudentPanel setCode={setCode} studentCode={code} />
+              ) : (
+                <Navigate to="/login" replace />
+              )
+            }
+          />
+          <Route
+            path="/admin-panel"
+            element={
+              code === "admin" ? (
+                <AdminPanel setCode={setCode} />
+              ) : (
+                <Navigate to="/login" replace />
+              )
+            }
+          />
+          <Route path="*" element={<Navigate to="/login" />} />
+        </Routes>
+      </RequestProvider>
+    </ModulesProvider>
   );
 }
 
