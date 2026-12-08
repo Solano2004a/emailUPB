@@ -151,7 +151,7 @@ async function getModulesDetailsByStudentCode(req, res) {
   if (!studentCode) {
     throw new HttpError(402, "Please provide student code as param");
   }
-  const sql = `SELECT m.nombre AS nombre_modulo, p.nombre AS nombre_programa 
+  const sql = `SELECT m.id_programa, m.id AS id_modulo, m.nombre AS nombre_modulo, p.nombre AS nombre_programa 
     FROM detalle_modulo dm
     INNER JOIN modulos m ON dm.id_modulo = m.id
     INNER JOIN programas p ON p.id = m.id_programa
