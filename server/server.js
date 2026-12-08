@@ -2,16 +2,14 @@ const express = require("express");
 const { asyncHandler } = require("./handlers");
 const modules = require("./controllers/modulesController");
 const requests = require("./controllers/requestsController");
-// ---------------------------------------------------------------------------
-// Helpers
-// ---------------------------------------------------------------------------
+const cors = require("cors");
 
-// Lets us use async/await in routes without try/catch everywhere
-
-// ---------------------------------------------------------------------------
-// App
-// ---------------------------------------------------------------------------
 const app = express();
+app.use(
+  cors({
+    origin: "http://localhost:5173",
+  }),
+);
 app.use(express.json());
 
 //  { "nombre": "Ingeniería de Sistemas" }
@@ -49,6 +47,13 @@ app.get("/api/requests/:id", asyncHandler(requests.getRequestById));
 // POST /detalle-modulo  { "codigo": 22222, "modulo_id": 1 }
 // Adds a user to a module.
 app.post("/api/modules-details", asyncHandler(requests.createModuleDetails));
+
+app.get(
+  "/api/modules-details/:sc",
+  asyncHandler(requests.getModulesDetailsByStudentCode),
+);
+
+app.get("/api/modules-details", asyncHandler(requests.getModulesDetails));
 
 app.patch("/api/requests/:id", asyncHandler(requests.updateRequest));
 app.delete("/api/requests/:id", asyncHandler(requests.deleteRequest));

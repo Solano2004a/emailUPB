@@ -137,6 +137,30 @@ async function createModuleDetails(req, res) {
   });
 }
 
+//GET api/modules-details
+async function getModulesDetails(req, res) {
+  const sql = `SELECT * FROM detalle_modulo`;
+  const [result] = await pool.execute(sql);
+  res.status(200).json(result);
+}
+
+// GET api/modules-details
+async function getModulesDetailsByStudentCode(req, res) {
+  const studentCode = String(req.params["sc"] ?? "");
+  // const { studentCode } = req.body;
+  if (!studentCode) {
+    throw new HttpError(402, "Please provide student code as param");
+  }
+  const sql = `SELECT m.nombre AS nombre_modulo, p.nombre AS nombre_programa 
+    FROM detalle_modulo dm
+    INNER JOIN modulos m ON dm.id_modulo = m.id
+    INNER JOIN programas p ON p.id = m.id_programa
+    WHERE dm.codigo_usuario = ?
+    `;
+  const [result] = await pool.execute(sql, [studentCode]);
+  res.status(200).json(result);
+}
+
 // PATCH api/requests/:id
 async function updateRequest(req, res) {
   const { id } = req.params;
@@ -192,6 +216,8 @@ module.exports = {
   getRequests,
   getRequestById,
   createModuleDetails,
+  getModulesDetails,
+  getModulesDetailsByStudentCode,
   updateRequest,
   deleteRequest,
 };
