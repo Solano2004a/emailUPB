@@ -66,7 +66,7 @@ export default function AdminPanel({ setCode }) {
             />
           )}
 
-          {section === "all" && (
+          {/* {section === "all" && (
             <AllRequests
               requests={requests}
               programs={programs}
@@ -77,7 +77,7 @@ export default function AdminPanel({ setCode }) {
                 setPreviousSection("all");
               }}
             />
-          )}
+          )} */}
           {section === "detail" && (
             <RequestDetail
               selectedRequestId={selectedRequestId}

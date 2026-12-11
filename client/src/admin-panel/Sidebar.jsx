@@ -4,7 +4,7 @@ import style from "./AdminPanel.module.css";
 
 const ITEMS = [
   ["received", "mail", "Bandeja de Entrada"],
-  ["all", "file", "Registro de Solicitudes"],
+  // ["all", "file", "Registro de Solicitudes"],
   ["password", "key", "Cambiar contraseña"],
   ["programs", "book", "Programas creados"],
 ];

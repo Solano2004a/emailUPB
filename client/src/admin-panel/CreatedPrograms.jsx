@@ -3,13 +3,16 @@ import { Icon } from "./ui.jsx";
 import ProgramWizard from "./ProgramWizard.jsx";
 import StudentsModal from "./StudentsModal.jsx";
 import style from "./AdminPanel.module.css";
+import { useModules } from "../contexts/ModulesContext.jsx";
 
+//SECCION DE PROGRAMAS CREADOS
 export default function CreatedPrograms({ programs, setPrograms }) {
   const [sel, setSel] = useState([]);
   const [open, setOpen] = useState({});
   const [menu, setMenu] = useState(null);
   const [wizard, setWizard] = useState(false);
   const [viewing, setViewing] = useState(null);
+  const { createProgram } = useModules();
 
   useEffect(() => {
     const close = () => setMenu(null);

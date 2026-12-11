@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Icon, Modal } from "./ui.jsx";
 import { StudentLookup } from "./StudentsModal.jsx";
 import style from "./AdminPanel.module.css";
+import { useModules } from "../contexts/ModulesContext.jsx";
 
 const TITLES = [
   "Crear un programa académico",
@@ -9,9 +10,20 @@ const TITLES = [
   "Agregar estudiante al curso",
 ];
 
+//CREAR PROGRAMA
 export default function ProgramWizard({ programs, onClose, onSave }) {
   const [step, setStep] = useState(0);
 
+  // const {
+  //   programs,
+  //   modules,
+  //   moduleStudents,
+  //   createModule,
+  //   createProgram,
+  //   addStudentToModule,
+  //   getStudentsFromModule,
+  //   getModulesAndProgramsByStudent,
+  // } = useModules();
   const [f, setF] = useState({
     program: "",
     existing: "",
