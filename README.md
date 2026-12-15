@@ -22,15 +22,18 @@ Implementación de panel de estudiante y administrador para la creación, recepc
    ```
 
 4. Definir las variables en el archivo .env
-   Luego de haber instalado MySQL workbench, haber creado una instancia, haber creado un schema y haber creado las tablas correspondientes, ingresa los datos de la instancia en las variables que inicien con 'DB' para poder conectarse desde el servidor a la instancia creada.
-
+   dentro de MySQL Workbench, realizar las siguientes acciones:
+   1.Crear una instancia
+   2.Dentro de la instancia, crear un schema (el nombre del schema deberá ser puesto en la variable DB_NAME)
+   3.utilizar el archivo sql correspondiente para crear las tablas dentro del schema (usar 'use <nombre_schema>' al inicio de la consulta)
+   variable para el puerto de escucha del servidor:
    PORT=3000
-
-DB_HOST=
-DB_PORT=
-DB_USER=
-DB_PASSWORD=
-DB_NAME=
+   variables para la conexión con la base de datos:
+   DB_HOST=
+   DB_PORT=
+   DB_USER=
+   DB_PASSWORD=
+   DB_NAME=
 
 5. instalar paquetes de nodejs y correr el servidor:
 
@@ -61,9 +64,7 @@ npm start
 
 ## Datos de prueba
 
-Se tienen las siguientes credenciales dadas a continuación, las cuales aún no manejan sistema de login para las sesiones.
+Se tienen las siguientes credenciales dadas a continuación, las cuales pueden ser colocadas en la sección de código en la pantalla de inicio de sesión e ingresar sin contraseña.
 
 - **estudiantes:** codigo `22222` / codigo `33333` /codigo `44444` /codigo `55555` /
 - **administrador:** codigo `11111`
-
-## variables del enorno:
